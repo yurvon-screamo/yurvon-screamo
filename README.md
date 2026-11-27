@@ -1,8 +1,8 @@
+<h1 align="center">yurvon-screamo</h1>
+
 <p align="center">
   <img src="media/header.jpg" width="100%" alt="uwuwu" />
 </p>
-
-<h1 align="center">yurvon-screamo</h1>
 
 <p align="center">
   AI Tech Lead · Rust · .NET
