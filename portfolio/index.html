@@ -1,868 +1,1674 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>yurvon-screamo · Tech Lead · Rust &amp; AI tooling</title>
-<meta name="description" content="Portfolio of yurvon-screamo. AI tooling in Rust, enterprise systems in .NET. Origa: learn Japanese from what you read, watch, and listen to.">
-<!--
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>yurvon-screamo · Tech Lead · Rust &amp; AI tooling</title>
+        <meta
+            name="description"
+            content="Portfolio of yurvon-screamo. AI tooling in Rust, enterprise systems in .NET. Origa: learn Japanese from what you read, watch, and listen to."
+        />
+        <!--
   PORTFOLIO on the UKIYO-ACID design system v3 (../ukiyo-acid/DESIGN.md).
   Portfolio-specific layout patterns: name poster hero, status band, brief sheet,
   feature block with spec rows, bento index, career timeline, contact poster.
   DEMO-GRADE choices (production TODO): fonts via CDN, GSAP via CDN, inline SVG art.
 -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Rubik+Mono+One&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
-<noscript>
-  <style>
-    .reveal { opacity: 1; translate: none; }
-    .thread__fill { transform: none; }
-  </style>
-</noscript>
-<style>
-/* ============ TOKENS (UKIYO-ACID v3) ============ */
-:root {
-  --bg: #000000;
-  --surface: #0E0E10;
-  --ink: #1A1A1E;
-  --line: #26262B;
-  --paper: #F2E9D8;
-  --sun: #FF2A1F;
-  --sun-bright: #FF5540;
-  --acid: #AAFF00;
-  --neon: #FF1F8F;
-  --gold: #FFB000;
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Rubik+Mono+One&family=Noto+Serif+JP:wght@500;700&display=swap"
+            rel="stylesheet"
+        />
+        <noscript>
+            <style>
+                .reveal {
+                    opacity: 1;
+                    translate: none;
+                }
+                .thread__fill {
+                    transform: none;
+                }
+            </style>
+        </noscript>
+        <style>
+            /* ============ TOKENS (UKIYO-ACID v3) ============ */
+            :root {
+                --bg: #000000;
+                --surface: #0e0e10;
+                --ink: #1a1a1e;
+                --line: #26262b;
+                --paper: #f2e9d8;
+                --sun: #ff2a1f;
+                --sun-bright: #ff5540;
+                --acid: #aaff00;
+                --neon: #ff1f8f;
+                --gold: #ffb000;
 
-  --font-display: "Unbounded", "Golos Text", system-ui, sans-serif;
-  --font-body: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
-  --font-stamp: "Rubik Mono One", var(--font-mono);
-  --font-ja: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+                --font-display:
+                    "Unbounded", "Golos Text", system-ui, sans-serif;
+                --font-body:
+                    "Golos Text", system-ui, -apple-system, "Segoe UI",
+                    sans-serif;
+                --font-mono:
+                    "IBM Plex Mono", ui-monospace, "Courier New", monospace;
+                --font-stamp: "Rubik Mono One", var(--font-mono);
+                --font-ja:
+                    "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
 
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-}
+                --ease: cubic-bezier(0.16, 1, 0.3, 1);
+            }
 
-/* ============ BASE ============ */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+            /* ============ BASE ============ */
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
 
-html { scroll-behavior: smooth; }
+            html {
+                scroll-behavior: smooth;
+            }
 
-body {
-  background: var(--bg);
-  color: var(--paper);
-  font-family: var(--font-body);
-  font-size: clamp(1rem, 1.2vw, 1.125rem);
-  line-height: 1.55;
-  overflow-x: hidden;
-}
+            body {
+                background: var(--bg);
+                color: var(--paper);
+                font-family: var(--font-body);
+                font-size: clamp(1rem, 1.2vw, 1.125rem);
+                line-height: 1.55;
+                overflow-x: hidden;
+            }
 
-/* Grain, two layers: screen for dark, multiply for light and saturated (spec 2.5) */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: .16;
-  mix-blend-mode: screen;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.8' intercept='-0.4'/%3E%3CfeFuncG type='linear' slope='1.8' intercept='-0.4'/%3E%3CfeFuncB type='linear' slope='1.8' intercept='-0.4'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: .14;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.8' intercept='-0.4'/%3E%3CfeFuncG type='linear' slope='1.8' intercept='-0.4'/%3E%3CfeFuncB type='linear' slope='1.8' intercept='-0.4'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 260px 260px;
-}
+            /* Grain, two layers: screen for dark, multiply for light and saturated (spec 2.5) */
+            body::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: 60;
+                pointer-events: none;
+                opacity: 0.16;
+                mix-blend-mode: screen;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.8' intercept='-0.4'/%3E%3CfeFuncG type='linear' slope='1.8' intercept='-0.4'/%3E%3CfeFuncB type='linear' slope='1.8' intercept='-0.4'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+            }
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: 60;
+                pointer-events: none;
+                opacity: 0.14;
+                mix-blend-mode: multiply;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.8' intercept='-0.4'/%3E%3CfeFuncG type='linear' slope='1.8' intercept='-0.4'/%3E%3CfeFuncB type='linear' slope='1.8' intercept='-0.4'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+                background-size: 260px 260px;
+            }
 
-img, svg { display: block; max-width: 100%; }
+            img,
+            svg {
+                display: block;
+                max-width: 100%;
+            }
 
-a { color: var(--paper); text-decoration-color: var(--acid); text-underline-offset: 3px; }
-a:hover { background: var(--acid); color: var(--bg); text-decoration: none; }
+            a {
+                color: var(--paper);
+                text-decoration-color: var(--acid);
+                text-underline-offset: 3px;
+            }
+            a:hover {
+                background: var(--acid);
+                color: var(--bg);
+                text-decoration: none;
+            }
 
-:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; }
+            :focus-visible {
+                outline: 2px solid var(--acid);
+                outline-offset: 2px;
+            }
 
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  z-index: 100;
-  padding: 12px 20px;
-  background: var(--acid);
-  color: var(--bg);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-}
-.skip-link:focus { left: 0; }
+            .skip-link {
+                position: absolute;
+                left: -9999px;
+                top: 0;
+                z-index: 100;
+                padding: 12px 20px;
+                background: var(--acid);
+                color: var(--bg);
+                font-family: var(--font-mono);
+                font-size: 0.8125rem;
+            }
+            .skip-link:focus {
+                left: 0;
+            }
 
-.container { max-width: 1280px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 32px); }
+            .container {
+                max-width: 1280px;
+                margin-inline: auto;
+                padding-inline: clamp(20px, 4vw, 32px);
+            }
 
-section { padding-block: clamp(48px, 7vw, 88px); position: relative; }
+            section {
+                padding-block: clamp(48px, 7vw, 88px);
+                position: relative;
+            }
 
-h1, h2 { font-family: var(--font-display); line-height: 1.05; }
-h2 { font-size: clamp(1.9rem, 4vw, 3.25rem); }
-.lead { font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.5; }
+            h1,
+            h2 {
+                font-family: var(--font-display);
+                line-height: 1.05;
+            }
+            h2 {
+                font-size: clamp(1.9rem, 4vw, 3.25rem);
+            }
+            .lead {
+                font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+                line-height: 1.5;
+            }
 
-/* ============ MICROGRAPHICS ============ */
-.mono-label {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-.micro-stamp {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  color: var(--gold);
-  opacity: .85;
-  white-space: nowrap;
-}
+            /* ============ MICROGRAPHICS ============ */
+            .mono-label {
+                font-family: var(--font-mono);
+                font-size: 0.8125rem;
+                line-height: 1.4;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                color: var(--gold);
+            }
+            .micro-stamp {
+                font-family: var(--font-mono);
+                font-size: 0.6875rem;
+                letter-spacing: 0.08em;
+                color: var(--gold);
+                opacity: 0.85;
+                white-space: nowrap;
+            }
 
-/* ============ NAV ============ */
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  height: 56px;
-  padding-inline: clamp(20px, 4vw, 32px);
-  background: rgba(0, 0, 0, 0.92);
-  border-bottom: 1px solid var(--line);
-}
-.nav__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.1em;
-  color: var(--paper);
-  text-decoration: none;
-}
-.nav__brand:hover { background: none; color: var(--acid); }
-.nav__brand svg { width: 18px; height: 18px; }
-.nav__links { display: flex; gap: clamp(8px, 1.5vw, 20px); list-style: none; }
-.nav__links a {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 7px;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--paper);
-  padding: 7px 10px;
-  transition: background 150ms var(--ease), color 150ms var(--ease);
-}
-.nav__links a .n { color: var(--gold); font-size: 0.6875rem; }
-.nav__links a:hover { background: var(--acid); color: var(--bg); }
-.nav__links a:hover .n { color: var(--bg); }
-@media (max-width: 768px) { .nav__links li:nth-child(n+4) { display: none; } }
+            /* ============ NAV ============ */
+            .nav {
+                position: sticky;
+                top: 0;
+                z-index: 50;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                height: 56px;
+                padding-inline: clamp(20px, 4vw, 32px);
+                background: rgba(0, 0, 0, 0.92);
+                border-bottom: 1px solid var(--line);
+            }
+            .nav__brand {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                font-family: var(--font-mono);
+                font-size: 0.8125rem;
+                letter-spacing: 0.1em;
+                color: var(--paper);
+                text-decoration: none;
+            }
+            .nav__brand:hover {
+                background: none;
+                color: var(--acid);
+            }
+            .nav__brand svg {
+                width: 18px;
+                height: 18px;
+            }
+            .nav__links {
+                display: flex;
+                gap: clamp(8px, 1.5vw, 20px);
+                list-style: none;
+            }
+            .nav__links a {
+                display: inline-flex;
+                align-items: baseline;
+                gap: 7px;
+                font-family: var(--font-mono);
+                font-size: 0.8125rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                text-decoration: none;
+                color: var(--paper);
+                padding: 7px 10px;
+                transition:
+                    background 150ms var(--ease),
+                    color 150ms var(--ease);
+            }
+            .nav__links a .n {
+                color: var(--gold);
+                font-size: 0.6875rem;
+            }
+            .nav__links a:hover {
+                background: var(--acid);
+                color: var(--bg);
+            }
+            .nav__links a:hover .n {
+                color: var(--bg);
+            }
+            @media (max-width: 768px) {
+                .nav__links li:nth-child(n + 4) {
+                    display: none;
+                }
+            }
 
-/* ============ RED THREAD (career line) ============ */
-.thread { position: fixed; left: clamp(8px, 1.5vw, 20px); top: 0; bottom: 0; width: 2px; z-index: 40; background: var(--line); }
-.thread__fill { display: block; width: 100%; height: 100%; background: var(--sun); transform-origin: top; transform: scaleY(0); }
-@media (prefers-reduced-motion: reduce) { .thread__fill { transform: none; } }
-@media (max-width: 768px) { .thread { display: none; } }
+            /* ============ RED THREAD (career line) ============ */
+            .thread {
+                position: fixed;
+                left: clamp(8px, 1.5vw, 20px);
+                top: 0;
+                bottom: 0;
+                width: 2px;
+                z-index: 40;
+                background: var(--line);
+            }
+            .thread__fill {
+                display: block;
+                width: 100%;
+                height: 100%;
+                background: var(--sun);
+                transform-origin: top;
+                transform: scaleY(0);
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .thread__fill {
+                    transform: none;
+                }
+            }
+            @media (max-width: 768px) {
+                .thread {
+                    display: none;
+                }
+            }
 
-/* ============ HERO: NAME POSTER ============ */
-.hero {
-  position: relative;
-  min-height: 100dvh;
-  display: grid;
-  align-items: center;
-  padding-block: 72px 88px;
-  overflow: hidden;
-}
-.hero__scene { position: absolute; inset: 0; z-index: 0; }
-.hero__scene svg { width: 100%; height: 100%; }
-.hero__scene::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.65) 100%);
-}
-.hero__inner { position: relative; z-index: 2; width: 100%; }
-.hero__stack { display: grid; gap: 18px; }
-.hero__label { color: var(--paper); }
-.hero h1 {
-  font-size: clamp(3rem, 11vw, 10rem);
-  font-weight: 900;
-  letter-spacing: 0.01em;
-  line-height: 0.95;
-  text-transform: uppercase;
-}
-.hero h1 .row { display: block; }
-.hero h1 .row2 {
-  display: block;
-  margin-block-start: 0.08em;
-  color: var(--bg);
-  background: var(--sun);
-  padding-inline: 0.14em;
-  transform: rotate(-1.5deg);
-}
-.hero__sub { max-width: 52ch; color: var(--paper); }
-.hero__cta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+            /* ============ HERO: NAME POSTER ============ */
+            .hero {
+                position: relative;
+                min-height: 100dvh;
+                display: grid;
+                align-items: center;
+                padding-block: 72px 88px;
+                overflow: hidden;
+            }
+            .hero__scene {
+                position: absolute;
+                inset: 0;
+                z-index: 0;
+            }
+            .hero__scene svg {
+                width: 100%;
+                height: 100%;
+            }
+            .hero__scene::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                background: linear-gradient(
+                    180deg,
+                    rgba(0, 0, 0, 0.55) 0%,
+                    rgba(0, 0, 0, 0) 30%,
+                    rgba(0, 0, 0, 0) 55%,
+                    rgba(0, 0, 0, 0.65) 100%
+                );
+            }
+            .hero__inner {
+                position: relative;
+                z-index: 2;
+                width: 100%;
+            }
+            .hero__stack {
+                display: grid;
+                gap: 18px;
+            }
+            .hero__label {
+                color: var(--paper);
+            }
+            .hero h1 {
+                font-size: clamp(3rem, 11vw, 10rem);
+                font-weight: 900;
+                letter-spacing: 0.01em;
+                line-height: 0.95;
+                text-transform: uppercase;
+            }
+            .hero h1 .row {
+                display: block;
+            }
+            .hero h1 .row2 {
+                display: block;
+                margin-block-start: 0.08em;
+                color: var(--bg);
+                background: var(--sun);
+                padding-inline: 0.14em;
+                transform: rotate(-1.5deg);
+            }
+            .hero__sub {
+                max-width: 52ch;
+                color: var(--paper);
+            }
+            .hero__cta {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 16px;
+                align-items: center;
+            }
 
-.ja-vert {
-  position: absolute;
-  z-index: 2;
-  left: clamp(20px, 3vw, 40px);
-  top: 50%;
-  translate: 0 -50%;
-  writing-mode: vertical-rl;
-  font-family: var(--font-ja);
-  font-weight: 700;
-  font-size: clamp(1.1rem, 2vw, 1.6rem);
-  letter-spacing: 0.35em;
-  color: var(--paper);
-  opacity: .9;
-  line-break: strict;
-  word-break: normal;
-}
-.ja-vert .small { font-size: .55em; color: var(--gold); margin-block-start: 20px; letter-spacing: .3em; }
-@media (max-width: 768px) { .ja-vert { display: none; } }
+            .ja-vert {
+                position: absolute;
+                z-index: 2;
+                left: clamp(20px, 3vw, 40px);
+                top: 50%;
+                translate: 0 -50%;
+                writing-mode: vertical-rl;
+                font-family: var(--font-ja);
+                font-weight: 700;
+                font-size: clamp(1.1rem, 2vw, 1.6rem);
+                letter-spacing: 0.35em;
+                color: var(--paper);
+                opacity: 0.9;
+                line-break: strict;
+                word-break: normal;
+            }
+            .ja-vert .small {
+                font-size: 0.55em;
+                color: var(--gold);
+                margin-block-start: 20px;
+                letter-spacing: 0.3em;
+            }
+            @media (max-width: 768px) {
+                .ja-vert {
+                    display: none;
+                }
+            }
 
-.btn {
-  display: inline-block;
-  padding: 14px 28px;
-  border: 1px solid var(--paper);
-  border-radius: 2px;
-  background: transparent;
-  color: var(--paper);
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
-}
-.btn:hover { background: var(--acid); border-color: var(--acid); color: var(--bg); }
-.btn--sun { border-color: var(--sun); color: var(--sun-bright); }
-.btn--sun:hover { background: var(--sun); border-color: var(--sun); color: var(--bg); }
-.link-plain { font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: 0.06em; }
+            .btn {
+                display: inline-block;
+                padding: 14px 28px;
+                border: 1px solid var(--paper);
+                border-radius: 2px;
+                background: transparent;
+                color: var(--paper);
+                font-family: var(--font-mono);
+                font-size: 0.875rem;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                text-decoration: none;
+                cursor: pointer;
+                transition:
+                    background 150ms var(--ease),
+                    color 150ms var(--ease),
+                    border-color 150ms var(--ease);
+            }
+            .btn:hover {
+                background: var(--acid);
+                border-color: var(--acid);
+                color: var(--bg);
+            }
+            .btn--sun {
+                border-color: var(--sun);
+                color: var(--sun-bright);
+            }
+            .btn--sun:hover {
+                background: var(--sun);
+                border-color: var(--sun);
+                color: var(--bg);
+            }
+            .link-plain {
+                font-family: var(--font-mono);
+                font-size: 0.875rem;
+                letter-spacing: 0.06em;
+            }
 
-/* ============ STATUS BAND ============ */
-.status {
-  padding-block: 0;
-}
-.status__band {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  padding-block: 12px;
-}
-.status__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--paper);
-}
-.status__item .k { color: var(--gold); }
-.status__item .dot { width: 8px; height: 8px; background: var(--acid); }
+            /* ============ STATUS BAND ============ */
+            .status {
+                padding-block: 0;
+            }
+            .status__band {
+                border-top: 1px solid var(--line);
+                border-bottom: 1px solid var(--line);
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px 28px;
+                padding-block: 12px;
+            }
+            .status__item {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                font-family: var(--font-mono);
+                font-size: 0.75rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--paper);
+            }
+            .status__item .k {
+                color: var(--gold);
+            }
+            .status__item .dot {
+                width: 8px;
+                height: 8px;
+                background: var(--acid);
+            }
 
-/* ============ BRIEF SHEET ============ */
-.brief-rows { display: grid; }
-.brief-row {
-  display: grid;
-  grid-template-columns: 160px 1fr;
-  gap: 20px;
-  padding-block: 13px;
-  border-bottom: 1px solid var(--line);
-  align-items: baseline;
-}
-.brief-row:last-child { border-bottom: none; }
-.brief-row dt { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
-.brief-row dd { font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.5; }
-@media (max-width: 600px) { .brief-row { grid-template-columns: 1fr; gap: 6px; } }
+            /* ============ BRIEF SHEET ============ */
+            .brief-rows {
+                display: grid;
+            }
+            .brief-row {
+                display: grid;
+                grid-template-columns: 160px 1fr;
+                gap: 20px;
+                padding-block: 13px;
+                border-bottom: 1px solid var(--line);
+                align-items: baseline;
+            }
+            .brief-row:last-child {
+                border-bottom: none;
+            }
+            .brief-row dt {
+                font-family: var(--font-mono);
+                font-size: 0.75rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--gold);
+            }
+            .brief-row dd {
+                font-size: clamp(1rem, 1.4vw, 1.2rem);
+                line-height: 1.5;
+            }
+            @media (max-width: 600px) {
+                .brief-row {
+                    grid-template-columns: 1fr;
+                    gap: 6px;
+                }
+            }
 
-/* ============ FEATURE BLOCK: ORIGA ============ */
-.feature {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: clamp(24px, 4vw, 48px);
-  align-items: start;
-}
-.feature__pitch { display: grid; gap: 18px; position: sticky; top: 80px; }
-.feature__pitch .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--acid);
-}
-.feature__cta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-.stack-chips { font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.1em; color: var(--gold); }
-.feature__panel { display: grid; gap: 0; }
-.frame {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  aspect-ratio: 4 / 3;
-  position: relative;
-  overflow: hidden;
-}
-.frame svg { width: 100%; height: 100%; }
-.frame__bar {
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  display: flex;
-  gap: 6px;
-  padding: 10px 12px;
-}
-.frame__bar span { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
-.frame__bar span:nth-child(1) { background: var(--sun); }
-.frame__bar span:nth-child(2) { background: var(--gold); }
-.frame__bar span:nth-child(3) { background: var(--acid); }
-.frame__url {
-  position: absolute;
-  top: 8px; left: 50%;
-  translate: -50% 0;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.08em;
-  color: var(--gold);
-  background: var(--bg);
-  border: 1px solid var(--line);
-  padding: 3px 10px;
-}
-.spec-rows { border: 1px solid var(--line); border-top: none; }
-.spec-row {
-  display: grid;
-  grid-template-columns: 130px 1fr;
-  gap: 16px;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--line);
-}
-.spec-row:last-child { border-bottom: none; }
-.spec-row .k { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); padding-top: 3px; }
-.spec-row .v { font-size: 0.9375rem; line-height: 1.45; }
-.spec-row .v b { color: var(--acid); font-weight: 600; }
-@media (max-width: 900px) { .feature { grid-template-columns: 1fr; } .feature__pitch { position: static; } }
+            /* ============ FEATURE BLOCK: ORIGA ============ */
+            .feature {
+                display: grid;
+                grid-template-columns: 1.1fr 1fr;
+                gap: clamp(24px, 4vw, 48px);
+                align-items: start;
+            }
+            .feature__pitch {
+                display: grid;
+                gap: 18px;
+                position: sticky;
+                top: 80px;
+            }
+            .feature__pitch .eyebrow {
+                font-family: var(--font-mono);
+                font-size: 0.8125rem;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--acid);
+            }
+            .feature__cta {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 16px;
+                align-items: center;
+            }
+            .stack-chips {
+                font-family: var(--font-mono);
+                font-size: 0.8125rem;
+                letter-spacing: 0.1em;
+                color: var(--gold);
+            }
+            .feature__panel {
+                display: grid;
+                gap: 0;
+            }
+            .frame {
+                border: 1px solid var(--line);
+                background: var(--surface);
+                aspect-ratio: 4 / 3;
+                position: relative;
+                overflow: hidden;
+            }
+            .frame svg {
+                width: 100%;
+                height: 100%;
+            }
+            .frame__bar {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                display: flex;
+                gap: 6px;
+                padding: 10px 12px;
+            }
+            .frame__bar span {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: var(--line);
+            }
+            .frame__bar span:nth-child(1) {
+                background: var(--sun);
+            }
+            .frame__bar span:nth-child(2) {
+                background: var(--gold);
+            }
+            .frame__bar span:nth-child(3) {
+                background: var(--acid);
+            }
+            .frame__url {
+                position: absolute;
+                top: 8px;
+                left: 50%;
+                translate: -50% 0;
+                font-family: var(--font-mono);
+                font-size: 0.625rem;
+                letter-spacing: 0.08em;
+                color: var(--gold);
+                background: var(--bg);
+                border: 1px solid var(--line);
+                padding: 3px 10px;
+            }
+            .spec-rows {
+                border: 1px solid var(--line);
+                border-top: none;
+            }
+            .spec-row {
+                display: grid;
+                grid-template-columns: 130px 1fr;
+                gap: 16px;
+                padding: 10px 14px;
+                border-bottom: 1px solid var(--line);
+            }
+            .spec-row:last-child {
+                border-bottom: none;
+            }
+            .spec-row .k {
+                font-family: var(--font-mono);
+                font-size: 0.6875rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--gold);
+                padding-top: 3px;
+            }
+            .spec-row .v {
+                font-size: 0.9375rem;
+                line-height: 1.45;
+            }
+            .spec-row .v b {
+                color: var(--acid);
+                font-weight: 600;
+            }
+            @media (max-width: 900px) {
+                .feature {
+                    grid-template-columns: 1fr;
+                }
+                .feature__pitch {
+                    position: static;
+                }
+            }
 
-/* ============ BENTO INDEX ============ */
-.bento { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-.card {
-  display: grid;
-  grid-template-columns: 64px 1fr 24px;
-  gap: 14px;
-  padding: 16px 18px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  text-decoration: none;
-  color: var(--paper);
-  align-items: start;
-  transition: background 150ms var(--ease);
-}
-.card--wide { grid-column: 1 / -1; grid-template-columns: 84px 1fr auto 24px; }
-.card__glyph svg { width: 100%; height: auto; }
-.card__name { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.05rem, 1.8vw, 1.35rem); line-height: 1.2; }
-.card__desc { margin-block-start: 6px; font-size: 0.9375rem; line-height: 1.5; }
-.card__tag {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold);
-  border: 1px solid var(--line);
-  padding: 4px 8px;
-  white-space: nowrap;
-  align-self: start;
-}
-.card__arrow { font-family: var(--font-mono); justify-self: end; align-self: center; }
-.card:hover { background: var(--acid); }
-.card:hover .card__name, .card:hover .card__desc, .card:hover .card__arrow { color: var(--bg); }
-.card:hover .card__tag { color: var(--bg); border-color: var(--bg); }
-.card:hover .card__glyph [fill="#F2E9D8"],
-.card:hover .card__glyph [fill="#AAFF00"],
-.card:hover .card__glyph [fill="#FFB000"] { fill: #000000; }
-.card:hover .card__glyph [stroke="#F2E9D8"],
-.card:hover .card__glyph [stroke="#AAFF00"],
-.card:hover .card__glyph [stroke="#FFB000"] { stroke: #000000; }
-@media (max-width: 768px) { .bento { grid-template-columns: 1fr; } .card--wide { grid-template-columns: 64px 1fr 24px; } .card--wide .card__tag { display: none; } }
+            /* ============ BENTO INDEX ============ */
+            .bento {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+            .card {
+                display: grid;
+                grid-template-columns: 64px 1fr 24px;
+                gap: 14px;
+                padding: 16px 18px;
+                background: var(--surface);
+                border: 1px solid var(--line);
+                text-decoration: none;
+                color: var(--paper);
+                align-items: start;
+                transition: background 150ms var(--ease);
+            }
+            .card--wide {
+                grid-column: 1 / -1;
+                grid-template-columns: 84px 1fr auto 24px;
+            }
+            .card__glyph svg {
+                width: 100%;
+                height: auto;
+            }
+            .card__name {
+                font-family: var(--font-display);
+                font-weight: 700;
+                font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+                line-height: 1.2;
+            }
+            .card__desc {
+                margin-block-start: 6px;
+                font-size: 0.9375rem;
+                line-height: 1.5;
+            }
+            .card__tag {
+                font-family: var(--font-mono);
+                font-size: 0.625rem;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: var(--gold);
+                border: 1px solid var(--line);
+                padding: 4px 8px;
+                white-space: nowrap;
+                align-self: start;
+            }
+            .card__arrow {
+                font-family: var(--font-mono);
+                justify-self: end;
+                align-self: center;
+            }
+            .card:hover {
+                background: var(--acid);
+            }
+            .card:hover .card__name,
+            .card:hover .card__desc,
+            .card:hover .card__arrow {
+                color: var(--bg);
+            }
+            .card:hover .card__tag {
+                color: var(--bg);
+                border-color: var(--bg);
+            }
+            .card:hover .card__glyph [fill="#F2E9D8"],
+            .card:hover .card__glyph [fill="#AAFF00"],
+            .card:hover .card__glyph [fill="#FFB000"] {
+                fill: #000000;
+            }
+            .card:hover .card__glyph [stroke="#F2E9D8"],
+            .card:hover .card__glyph [stroke="#AAFF00"],
+            .card:hover .card__glyph [stroke="#FFB000"] {
+                stroke: #000000;
+            }
+            @media (max-width: 768px) {
+                .bento {
+                    grid-template-columns: 1fr;
+                }
+                .card--wide {
+                    grid-template-columns: 64px 1fr 24px;
+                }
+                .card--wide .card__tag {
+                    display: none;
+                }
+            }
 
-/* ============ CAREER TIMELINE ============ */
-.timeline { list-style: none; position: relative; padding-inline-start: clamp(28px, 4vw, 48px); display: grid; gap: clamp(24px, 3.5vw, 36px); }
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 7px;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  background: var(--sun);
-}
-.timeline li { position: relative; }
-.timeline li::before {
-  content: "";
-  position: absolute;
-  left: calc(-1 * clamp(28px, 4vw, 48px) + 1px);
-  top: 8px;
-  width: 14px;
-  height: 14px;
-  background: var(--bg);
-  border: 2px solid var(--sun);
-  rotate: 45deg;
-}
-.timeline .role { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.2rem, 2.2vw, 1.75rem); line-height: 1.15; }
-.timeline .org { margin-block-start: 6px; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
-.timeline .scope { margin-block-start: 8px; max-width: 60ch; font-size: 0.9375rem; line-height: 1.5; }
+            /* ============ CAREER TIMELINE ============ */
+            .timeline {
+                list-style: none;
+                position: relative;
+                padding-inline-start: clamp(28px, 4vw, 48px);
+                display: grid;
+                gap: clamp(24px, 3.5vw, 36px);
+            }
+            .timeline::before {
+                content: "";
+                position: absolute;
+                left: 7px;
+                top: 8px;
+                bottom: 8px;
+                width: 2px;
+                background: var(--sun);
+            }
+            .timeline li {
+                position: relative;
+            }
+            .timeline li::before {
+                content: "";
+                position: absolute;
+                left: calc(-1 * clamp(28px, 4vw, 48px) + 1px);
+                top: 8px;
+                width: 14px;
+                height: 14px;
+                background: var(--bg);
+                border: 2px solid var(--sun);
+                rotate: 45deg;
+            }
+            .timeline .role {
+                font-family: var(--font-display);
+                font-weight: 700;
+                font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+                line-height: 1.15;
+            }
+            .timeline .org {
+                margin-block-start: 6px;
+                font-family: var(--font-mono);
+                font-size: 0.75rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--gold);
+            }
+            .timeline .scope {
+                margin-block-start: 8px;
+                max-width: 60ch;
+                font-size: 0.9375rem;
+                line-height: 1.5;
+            }
 
-/* ============ CONTACT POSTER ============ */
-.contact { overflow: hidden; }
-.contact h2 { font-size: clamp(2.6rem, 9vw, 7rem); }
-.contact h2 .accent {
-  display: inline-block;
-  padding-inline: 0.14em;
-  background: var(--acid);
-  color: var(--bg);
-  transform: rotate(-1.5deg);
-}
-.contact__pos { margin-block-start: 18px; max-width: 56ch; color: var(--paper); }
-.contact-rows { margin-block-start: clamp(24px, 4vw, 40px); display: grid; }
-.contact-row {
-  display: grid;
-  grid-template-columns: 140px 1fr 32px;
-  gap: 20px;
-  align-items: baseline;
-  padding: 16px 12px;
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
-  color: var(--paper);
-  transition: background 150ms var(--ease);
-}
-.contact-row:first-child { border-top: 1px solid var(--line); }
-.contact-row__label { font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
-.contact-row__value { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.1rem, 2.6vw, 2rem); line-height: 1.15; }
-.contact-row__arrow { font-family: var(--font-mono); justify-self: end; }
-.contact-row:hover { background: var(--acid); }
-.contact-row:hover .contact-row__label, .contact-row:hover .contact-row__value, .contact-row:hover .contact-row__arrow { color: var(--bg); }
-@media (max-width: 600px) { .contact-row { grid-template-columns: 1fr 24px; } .contact-row__label { grid-column: 1 / 3; } }
+            /* ============ CONTACT POSTER ============ */
+            .contact {
+                overflow: hidden;
+            }
+            .contact h2 {
+                font-size: clamp(2.6rem, 9vw, 7rem);
+            }
+            .contact h2 .accent {
+                display: inline-block;
+                padding-inline: 0.14em;
+                background: var(--acid);
+                color: var(--bg);
+                transform: rotate(-1.5deg);
+            }
+            .contact__pos {
+                margin-block-start: 18px;
+                max-width: 56ch;
+                color: var(--paper);
+            }
+            .contact-rows {
+                margin-block-start: clamp(24px, 4vw, 40px);
+                display: grid;
+            }
+            .contact-row {
+                display: grid;
+                grid-template-columns: 140px 1fr 32px;
+                gap: 20px;
+                align-items: baseline;
+                padding: 16px 12px;
+                border-bottom: 1px solid var(--line);
+                text-decoration: none;
+                color: var(--paper);
+                transition: background 150ms var(--ease);
+            }
+            .contact-row:first-child {
+                border-top: 1px solid var(--line);
+            }
+            .contact-row__label {
+                font-family: var(--font-mono);
+                font-size: 0.8125rem;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--gold);
+            }
+            .contact-row__value {
+                font-family: var(--font-display);
+                font-weight: 700;
+                font-size: clamp(1.1rem, 2.6vw, 2rem);
+                line-height: 1.15;
+            }
+            .contact-row__arrow {
+                font-family: var(--font-mono);
+                justify-self: end;
+            }
+            .contact-row:hover {
+                background: var(--acid);
+            }
+            .contact-row:hover .contact-row__label,
+            .contact-row:hover .contact-row__value,
+            .contact-row:hover .contact-row__arrow {
+                color: var(--bg);
+            }
+            @media (max-width: 600px) {
+                .contact-row {
+                    grid-template-columns: 1fr 24px;
+                }
+                .contact-row__label {
+                    grid-column: 1 / 3;
+                }
+            }
 
-/* ============ COLOPHON ============ */
-.colophon { border-top: 1px solid var(--line); padding-block: clamp(28px, 4vw, 40px); }
-.colophon .line { display: flex; flex-wrap: wrap; gap: 8px 28px; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper); opacity: .75; }
-.colophon a { color: var(--gold); }
+            /* ============ COLOPHON ============ */
+            .colophon {
+                border-top: 1px solid var(--line);
+                padding-block: clamp(28px, 4vw, 40px);
+            }
+            .colophon .line {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px 28px;
+                font-family: var(--font-mono);
+                font-size: 0.6875rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--paper);
+                opacity: 0.75;
+            }
+            .colophon a {
+                color: var(--gold);
+            }
 
-/* ============ REVEALS ============ */
-.reveal {
-  opacity: 0;
-  translate: 0 24px;
-  transition: opacity 300ms var(--ease), translate 300ms var(--ease);
-  transition-delay: var(--d, 0ms);
-}
-.reveal.is-in { opacity: 1; translate: 0 0; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; translate: none; transition: opacity 150ms; }
-  *, *::before, *::after { transition-duration: 150ms !important; }
-}
-</style>
-</head>
-<body>
+            /* ============ REVEALS ============ */
+            .reveal {
+                opacity: 0;
+                translate: 0 24px;
+                transition:
+                    opacity 300ms var(--ease),
+                    translate 300ms var(--ease);
+                transition-delay: var(--d, 0ms);
+            }
+            .reveal.is-in {
+                opacity: 1;
+                translate: 0 0;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                html {
+                    scroll-behavior: auto;
+                }
+                .reveal {
+                    opacity: 1;
+                    translate: none;
+                    transition: opacity 150ms;
+                }
+                *,
+                *::before,
+                *::after {
+                    transition-duration: 150ms !important;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
 
-<a class="skip-link" href="#main">Skip to content</a>
+        <span class="thread" aria-hidden="true"
+            ><span class="thread__fill" id="threadFill"></span
+        ></span>
 
-<span class="thread" aria-hidden="true"><span class="thread__fill" id="threadFill"></span></span>
+        <nav class="nav" aria-label="Main navigation">
+            <a class="nav__brand" href="#top">
+                <svg viewBox="0 0 18 18" aria-hidden="true">
+                    <circle cx="9" cy="9" r="5" fill="#FF2A1F" />
+                    <g stroke="#FF2A1F" stroke-width="1.4">
+                        <line x1="9" y1="0" x2="9" y2="3" />
+                        <line x1="9" y1="15" x2="9" y2="18" />
+                        <line x1="0" y1="9" x2="3" y2="9" />
+                        <line x1="15" y1="9" x2="18" y2="9" />
+                    </g>
+                </svg>
+                YURVON-SCREAMO
+            </a>
+            <ul class="nav__links">
+                <li>
+                    <a href="#brief"><span class="n">01</span>Brief</a>
+                </li>
+                <li>
+                    <a href="#origa"><span class="n">02</span>Origa</a>
+                </li>
+                <li>
+                    <a href="#builds"><span class="n">03</span>Builds</a>
+                </li>
+                <li>
+                    <a href="#path"><span class="n">04</span>Path</a>
+                </li>
+                <li>
+                    <a href="#contact"><span class="n">05</span>Contact</a>
+                </li>
+            </ul>
+        </nav>
 
-<nav class="nav" aria-label="Main navigation">
-  <a class="nav__brand" href="#top">
-    <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="5" fill="#FF2A1F"/><g stroke="#FF2A1F" stroke-width="1.4"><line x1="9" y1="0" x2="9" y2="3"/><line x1="9" y1="15" x2="9" y2="18"/><line x1="0" y1="9" x2="3" y2="9"/><line x1="15" y1="9" x2="18" y2="9"/></g></svg>
-    YURVON-SCREAMO
-  </a>
-  <ul class="nav__links">
-    <li><a href="#brief"><span class="n">01</span>Brief</a></li>
-    <li><a href="#origa"><span class="n">02</span>Origa</a></li>
-    <li><a href="#builds"><span class="n">03</span>Builds</a></li>
-    <li><a href="#path"><span class="n">04</span>Path</a></li>
-    <li><a href="#contact"><span class="n">05</span>Contact</a></li>
-  </ul>
-</nav>
+        <main id="main">
+            <!-- ============ HERO: NAME POSTER ============ -->
+            <section class="hero" id="top" aria-label="Introduction">
+                <div class="hero__scene" aria-hidden="true">
+                    <svg
+                        viewBox="0 0 1440 900"
+                        preserveAspectRatio="xMidYMid slice"
+                    >
+                        <rect width="1440" height="900" fill="#000000" />
+                        <!-- thin hard rays from the cropped disc -->
+                        <g
+                            class="layer"
+                            data-depth="0.2"
+                            stroke="#FF2A1F"
+                            stroke-width="3"
+                            opacity="0.5"
+                        >
+                            <line x1="1240" y1="980" x2="380" y2="520" />
+                            <line x1="1240" y1="980" x2="300" y2="720" />
+                            <line x1="1240" y1="980" x2="330" y2="900" />
+                            <line x1="1240" y1="980" x2="520" y2="330" />
+                            <line x1="1240" y1="980" x2="760" y2="160" />
+                            <line x1="1240" y1="980" x2="1060" y2="90" />
+                        </g>
+                        <!-- the disc itself, cropped by the viewport -->
+                        <g class="layer" data-depth="0.1">
+                            <circle cx="1240" cy="980" r="420" fill="#FF2A1F" />
+                            <circle
+                                cx="1240"
+                                cy="980"
+                                r="480"
+                                fill="none"
+                                stroke="#FF2A1F"
+                                stroke-width="2"
+                                opacity="0.45"
+                            />
+                        </g>
+                        <!-- acid ticks -->
+                        <g class="layer" data-depth="0.3" fill="#AAFF00">
+                            <rect
+                                x="620"
+                                y="240"
+                                width="16"
+                                height="16"
+                                transform="rotate(45 628 248)"
+                            />
+                            <rect
+                                x="980"
+                                y="330"
+                                width="10"
+                                height="10"
+                                transform="rotate(45 985 335)"
+                            />
+                        </g>
+                        <!-- paper orbit echo -->
+                        <g
+                            class="layer"
+                            data-depth="0.15"
+                            fill="none"
+                            stroke="#F2E9D8"
+                            opacity="0.25"
+                            stroke-dasharray="3 14"
+                        >
+                            <circle cx="1240" cy="980" r="600" />
+                        </g>
+                    </svg>
+                </div>
 
-<main id="main">
+                <div class="ja-vert" lang="ja">
+                    <span>ユルヴォン</span><span class="small">スクリーモ</span>
+                </div>
 
-  <!-- ============ HERO: NAME POSTER ============ -->
-  <section class="hero" id="top" aria-label="Introduction">
-    <div class="hero__scene" aria-hidden="true">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <rect width="1440" height="900" fill="#000000"/>
-        <!-- thin hard rays from the cropped disc -->
-        <g class="layer" data-depth="0.2" stroke="#FF2A1F" stroke-width="3" opacity="0.5">
-          <line x1="1240" y1="980" x2="380" y2="520"/>
-          <line x1="1240" y1="980" x2="300" y2="720"/>
-          <line x1="1240" y1="980" x2="330" y2="900"/>
-          <line x1="1240" y1="980" x2="520" y2="330"/>
-          <line x1="1240" y1="980" x2="760" y2="160"/>
-          <line x1="1240" y1="980" x2="1060" y2="90"/>
-        </g>
-        <!-- the disc itself, cropped by the viewport -->
-        <g class="layer" data-depth="0.1">
-          <circle cx="1240" cy="980" r="420" fill="#FF2A1F"/>
-          <circle cx="1240" cy="980" r="480" fill="none" stroke="#FF2A1F" stroke-width="2" opacity="0.45"/>
-        </g>
-        <!-- acid ticks -->
-        <g class="layer" data-depth="0.3" fill="#AAFF00">
-          <rect x="620" y="240" width="16" height="16" transform="rotate(45 628 248)"/>
-          <rect x="980" y="330" width="10" height="10" transform="rotate(45 985 335)"/>
-        </g>
-        <!-- paper orbit echo -->
-        <g class="layer" data-depth="0.15" fill="none" stroke="#F2E9D8" opacity="0.25" stroke-dasharray="3 14">
-          <circle cx="1240" cy="980" r="600"/>
-        </g>
-      </svg>
-    </div>
+                <div class="container hero__inner">
+                    <div class="hero__stack">
+                        <p class="mono-label hero__label">
+                            Portfolio 2026 · Tech Lead · Rust &amp; AI tooling
+                        </p>
+                        <h1>
+                            <span class="row">yurvon</span
+                            ><span class="row row2">screamo</span>
+                        </h1>
+                        <p class="hero__sub">
+                            Teaching machines Japanese. I build AI tooling in
+                            Rust and enterprise systems in .NET. Offline-first,
+                            fast by default.
+                        </p>
+                        <div class="hero__cta">
+                            <a
+                                class="btn"
+                                href="https://origa.uwuwu.net"
+                                rel="noopener"
+                                >Explore Origa</a
+                            >
+                            <a class="btn btn--sun" href="#contact">Contact</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-    <div class="ja-vert" lang="ja"><span>ユルヴォン</span><span class="small">スクリーモ</span></div>
+            <!-- ============ STATUS BAND ============ -->
+            <section class="status" aria-label="Status">
+                <div class="container">
+                    <div class="status__band reveal">
+                        <span class="status__item"
+                            ><span class="dot" aria-hidden="true"></span
+                            ><span class="k">Status</span> Open to offers</span
+                        >
+                        <span class="status__item"
+                            ><span class="k">Role</span> Tech Lead</span
+                        >
+                        <span class="status__item"
+                            ><span class="k">Focus</span> Rust · AI
+                            tooling</span
+                        >
+                        <span class="status__item"
+                            ><span class="k">Base</span> Russia, UTC+3</span
+                        >
+                    </div>
+                </div>
+            </section>
 
-    <div class="container hero__inner">
-      <div class="hero__stack">
-        <p class="mono-label hero__label">Portfolio 2026 · Tech Lead · Rust &amp; AI tooling</p>
-        <h1><span class="row">yurvon</span><span class="row row2">screamo</span></h1>
-        <p class="hero__sub">Teaching machines Japanese. I build AI tooling in Rust and enterprise systems in .NET. Offline-first, fast by default.</p>
-        <div class="hero__cta">
-          <a class="btn" href="https://origa.uwuwu.net" rel="noopener">Explore Origa</a>
-          <a class="btn btn--sun" href="#contact">Contact</a>
-        </div>
-      </div>
-    </div>
-  </section>
+            <!-- ============ BRIEF SHEET ============ -->
+            <section id="brief">
+                <div class="container">
+                    <div
+                        class="chapter-head-ish reveal"
+                        style="margin-block-end: clamp(24px, 4vw, 40px)"
+                    >
+                        <span class="mono-label">01 · Brief</span>
+                    </div>
+                    <dl class="brief-rows reveal">
+                        <div class="brief-row">
+                            <dt>Who</dt>
+                            <dd>
+                                yurvon-screamo, Tech Lead. I architect AI
+                                infrastructure and ship products people use
+                                daily.
+                            </dd>
+                        </div>
+                        <div class="brief-row">
+                            <dt>Focus</dt>
+                            <dd>
+                                AI tooling in Rust, enterprise systems in .NET,
+                                LLM serving integrations, high-load developer
+                                tooling.
+                            </dd>
+                        </div>
+                        <div class="brief-row">
+                            <dt>Now</dt>
+                            <dd>
+                                Building
+                                <a href="https://origa.uwuwu.net" rel="noopener"
+                                    >Origa</a
+                                >, a Japanese learning ecosystem with 200K+
+                                native phrases.
+                            </dd>
+                        </div>
+                        <div class="brief-row">
+                            <dt>Earlier</dt>
+                            <dd>
+                                Team Lead at GAGAR&gt;N, ITIM and DCIM
+                                enterprise infrastructure products.
+                            </dd>
+                        </div>
+                        <div class="brief-row">
+                            <dt>OSS</dt>
+                            <dd>
+                                Contributor to the AsyncAPI Foundation,
+                                <a
+                                    href="https://github.com/asyncapi/saunter"
+                                    rel="noopener"
+                                    >Saunter</a
+                                >.
+                            </dd>
+                        </div>
+                        <div class="brief-row">
+                            <dt>Taste</dt>
+                            <dd>
+                                Offline-first. Fast by default. Tools should
+                                outlive their hype cycles.
+                            </dd>
+                        </div>
+                    </dl>
+                </div>
+            </section>
 
-  <!-- ============ STATUS BAND ============ -->
-  <section class="status" aria-label="Status">
-    <div class="container">
-      <div class="status__band reveal">
-        <span class="status__item"><span class="dot" aria-hidden="true"></span><span class="k">Status</span> Open to offers</span>
-        <span class="status__item"><span class="k">Role</span> Tech Lead</span>
-        <span class="status__item"><span class="k">Focus</span> Rust · AI tooling</span>
-        <span class="status__item"><span class="k">Base</span> Russia, UTC+3</span>
-      </div>
-    </div>
-  </section>
+            <!-- ============ ORIGA: FEATURE BLOCK ============ -->
+            <section id="origa">
+                <div class="container">
+                    <div class="feature">
+                        <div class="feature__pitch reveal">
+                            <p class="eyebrow">02 · Selected work</p>
+                            <h2>Origa</h2>
+                            <p class="lead">
+                                Learn Japanese from what you read, watch, and
+                                listen to. Dictionaries, a kanji trainer,
+                                grammar reference, and native audio, scheduled
+                                by spaced repetition. All of it runs on your
+                                machine.
+                            </p>
+                            <div class="feature__cta">
+                                <a
+                                    class="btn"
+                                    href="https://origa.uwuwu.net"
+                                    rel="noopener"
+                                    >origa.uwuwu.net</a
+                                >
+                                <a
+                                    class="link-plain"
+                                    href="https://github.com/yurvon-screamo/origa"
+                                    rel="noopener"
+                                    >source on GitHub ↗</a
+                                >
+                            </div>
+                            <span class="stack-chips"
+                                >RUST · LEPTOS · TAURI · WASM</span
+                            >
+                        </div>
 
-  <!-- ============ BRIEF SHEET ============ -->
-  <section id="brief">
-    <div class="container">
-      <div class="chapter-head-ish reveal" style="margin-block-end: clamp(24px, 4vw, 40px);">
-        <span class="mono-label">01 · Brief</span>
-      </div>
-      <dl class="brief-rows reveal">
-        <div class="brief-row">
-          <dt>Who</dt>
-          <dd>yurvon-screamo, Tech Lead. I architect AI infrastructure and ship products people use daily.</dd>
-        </div>
-        <div class="brief-row">
-          <dt>Focus</dt>
-          <dd>AI tooling in Rust, enterprise systems in .NET, LLM serving integrations, high-load developer tooling.</dd>
-        </div>
-        <div class="brief-row">
-          <dt>Now</dt>
-          <dd>Building <a href="https://origa.uwuwu.net" rel="noopener">Origa</a>, a Japanese learning ecosystem with 200K+ native phrases.</dd>
-        </div>
-        <div class="brief-row">
-          <dt>Earlier</dt>
-          <dd>Team Lead at GAGAR&gt;N, ITIM and DCIM enterprise infrastructure products.</dd>
-        </div>
-        <div class="brief-row">
-          <dt>OSS</dt>
-          <dd>Contributor to the AsyncAPI Foundation, <a href="https://github.com/asyncapi/saunter" rel="noopener">Saunter</a>.</dd>
-        </div>
-        <div class="brief-row">
-          <dt>Taste</dt>
-          <dd>Offline-first. Fast by default. Tools should outlive their hype cycles.</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
+                        <div class="feature__panel reveal" style="--d: 100ms">
+                            <div
+                                class="frame"
+                                role="img"
+                                aria-label="Origa product poster: red sun disc and a wave glyph in a browser frame"
+                            >
+                                <svg
+                                    viewBox="0 0 640 480"
+                                    preserveAspectRatio="xMidYMid slice"
+                                >
+                                    <rect
+                                        width="640"
+                                        height="480"
+                                        fill="#0E0E10"
+                                    />
+                                    <circle
+                                        cx="430"
+                                        cy="150"
+                                        r="110"
+                                        fill="#FF2A1F"
+                                    />
+                                    <path
+                                        d="M60 400 Q200 300 320 370 Q420 420 470 350 Q505 300 560 320 Q620 345 600 410 Q585 455 520 450 Q470 446 465 400 Q462 370 490 362"
+                                        fill="none"
+                                        stroke="#F2E9D8"
+                                        stroke-width="26"
+                                        stroke-linecap="round"
+                                    />
+                                    <g fill="#F2E9D8">
+                                        <polygon
+                                            points="180,380 214,360 220,388"
+                                        />
+                                        <polygon
+                                            points="560,330 586,322 582,348"
+                                        />
+                                    </g>
+                                    <text
+                                        x="60"
+                                        y="90"
+                                        lang="ja"
+                                        font-family="Noto Serif JP, serif"
+                                        font-size="44"
+                                        fill="#F2E9D8"
+                                        opacity="0.9"
+                                    >
+                                        習う
+                                    </text>
+                                    <text
+                                        x="60"
+                                        y="122"
+                                        font-family="IBM Plex Mono, monospace"
+                                        font-size="11"
+                                        letter-spacing="2"
+                                        fill="#FFB000"
+                                    >
+                                        ORIGA / READ · WATCH · LISTEN
+                                    </text>
+                                </svg>
+                                <div class="frame__bar" aria-hidden="true">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <span class="frame__url" aria-hidden="true"
+                                    >origa.uwuwu.net</span
+                                >
+                            </div>
+                            <div class="spec-rows">
+                                <div class="spec-row">
+                                    <span class="k">Phrases</span>
+                                    <span class="v"
+                                        ><b>200K+</b> native phrases with voice
+                                        acting</span
+                                    >
+                                </div>
+                                <div class="spec-row">
+                                    <span class="k">Scheduler</span>
+                                    <span class="v"
+                                        ><b>FSRS</b> spaced repetition</span
+                                    >
+                                </div>
+                                <div class="spec-row">
+                                    <span class="k">OCR</span>
+                                    <span class="v"
+                                        ><b>On-device</b>, my pure Rust Manga
+                                        OCR port</span
+                                    >
+                                </div>
+                                <div class="spec-row">
+                                    <span class="k">Network</span>
+                                    <span class="v"
+                                        ><b>Offline-first</b>, works without
+                                        connection</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-  <!-- ============ ORIGA: FEATURE BLOCK ============ -->
-  <section id="origa">
-    <div class="container">
-      <div class="feature">
-        <div class="feature__pitch reveal">
-          <p class="eyebrow">02 · Selected work</p>
-          <h2>Origa</h2>
-          <p class="lead">Learn Japanese from what you read, watch, and listen to. Dictionaries, a kanji trainer, grammar reference, and native audio, scheduled by spaced repetition. All of it runs on your machine.</p>
-          <div class="feature__cta">
-            <a class="btn" href="https://origa.uwuwu.net" rel="noopener">origa.uwuwu.net</a>
-            <a class="link-plain" href="https://github.com/yurvon-screamo/origa" rel="noopener">source on GitHub ↗</a>
-          </div>
-          <span class="stack-chips">RUST · LEPTOS · TAURI · WASM</span>
-        </div>
+            <!-- ============ BUILDS: BENTO INDEX ============ -->
+            <section id="builds">
+                <div class="container">
+                    <div
+                        class="reveal"
+                        style="margin-block-end: clamp(24px, 4vw, 40px)"
+                    >
+                        <span class="mono-label">03 · More builds</span>
+                    </div>
+                    <div class="bento">
+                        <a
+                            class="card card--wide reveal"
+                            style="--d: 0ms"
+                            href="https://github.com/yurvon-screamo/japanese-ocr"
+                            rel="noopener"
+                        >
+                            <span class="card__glyph" aria-hidden="true">
+                                <svg viewBox="0 0 96 96">
+                                    <rect
+                                        x="4"
+                                        y="4"
+                                        width="88"
+                                        height="88"
+                                        fill="none"
+                                        stroke="#26262B"
+                                        stroke-width="2"
+                                        stroke-dasharray="6 6"
+                                    />
+                                    <text
+                                        class="flip"
+                                        x="20"
+                                        y="62"
+                                        lang="ja"
+                                        font-family="Noto Serif JP, serif"
+                                        font-size="44"
+                                        fill="#F2E9D8"
+                                    >
+                                        字
+                                    </text>
+                                    <rect
+                                        x="62"
+                                        y="18"
+                                        width="16"
+                                        height="16"
+                                        fill="none"
+                                        stroke="#AAFF00"
+                                        stroke-width="2"
+                                    />
+                                    <line
+                                        x1="78"
+                                        y1="26"
+                                        x2="92"
+                                        y2="12"
+                                        stroke="#AAFF00"
+                                        stroke-width="2"
+                                    />
+                                </svg>
+                            </span>
+                            <span>
+                                <span class="card__name">japanese-ocr</span>
+                                <span class="card__desc" style="display: block"
+                                    >Pure Rust, WASM compatible Manga OCR port.
+                                    The engine inside Origa, reading manga on
+                                    device.</span
+                                >
+                            </span>
+                            <span class="card__tag">Rust · WASM</span>
+                            <span class="card__arrow">↗</span>
+                        </a>
 
-        <div class="feature__panel reveal" style="--d: 100ms">
-          <div class="frame" role="img" aria-label="Origa product poster: red sun disc and a wave glyph in a browser frame">
-            <svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice">
-              <rect width="640" height="480" fill="#0E0E10"/>
-              <circle cx="430" cy="150" r="110" fill="#FF2A1F"/>
-              <path d="M60 400 Q200 300 320 370 Q420 420 470 350 Q505 300 560 320 Q620 345 600 410 Q585 455 520 450 Q470 446 465 400 Q462 370 490 362" fill="none" stroke="#F2E9D8" stroke-width="26" stroke-linecap="round"/>
-              <g fill="#F2E9D8">
-                <polygon points="180,380 214,360 220,388"/>
-                <polygon points="560,330 586,322 582,348"/>
-              </g>
-              <text x="60" y="90" lang="ja" font-family="Noto Serif JP, serif" font-size="44" fill="#F2E9D8" opacity="0.9">習う</text>
-              <text x="60" y="122" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2" fill="#FFB000">ORIGA / READ · WATCH · LISTEN</text>
-            </svg>
-            <div class="frame__bar" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="frame__url" aria-hidden="true">origa.uwuwu.net</span>
-          </div>
-          <div class="spec-rows">
-            <div class="spec-row">
-              <span class="k">Phrases</span>
-              <span class="v"><b>200K+</b> native phrases with voice acting</span>
-            </div>
-            <div class="spec-row">
-              <span class="k">Scheduler</span>
-              <span class="v"><b>FSRS</b> spaced repetition</span>
-            </div>
-            <div class="spec-row">
-              <span class="k">OCR</span>
-              <span class="v"><b>On-device</b>, my pure Rust Manga OCR port</span>
-            </div>
-            <div class="spec-row">
-              <span class="k">Network</span>
-              <span class="v"><b>Offline-first</b>, works without connection</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+                        <a
+                            class="card reveal"
+                            style="--d: 60ms"
+                            href="https://github.com/yurvon-screamo/desloper"
+                            rel="noopener"
+                        >
+                            <span class="card__glyph" aria-hidden="true">
+                                <svg viewBox="0 0 96 96">
+                                    <g
+                                        stroke="#F2E9D8"
+                                        stroke-width="3"
+                                        stroke-linecap="round"
+                                    >
+                                        <line x1="14" y1="26" x2="82" y2="26" />
+                                        <line x1="14" y1="44" x2="66" y2="44" />
+                                        <line x1="14" y1="62" x2="82" y2="62" />
+                                        <line x1="14" y1="80" x2="52" y2="80" />
+                                    </g>
+                                    <line
+                                        class="stroke-flip"
+                                        x1="10"
+                                        y1="70"
+                                        x2="86"
+                                        y2="18"
+                                        stroke="#FF1F8F"
+                                        stroke-width="4"
+                                        stroke-linecap="round"
+                                    />
+                                </svg>
+                            </span>
+                            <span>
+                                <span class="card__name">desloper</span>
+                                <span class="card__desc" style="display: block"
+                                    >Find and fix AI sounding writing. English,
+                                    Russian, Korean, Vietnamese. Local and
+                                    free.</span
+                                >
+                            </span>
+                            <span class="card__arrow">↗</span>
+                        </a>
 
-  <!-- ============ BUILDS: BENTO INDEX ============ -->
-  <section id="builds">
-    <div class="container">
-      <div class="reveal" style="margin-block-end: clamp(24px, 4vw, 40px);">
-        <span class="mono-label">03 · More builds</span>
-      </div>
-      <div class="bento">
-        <a class="card card--wide reveal" style="--d: 0ms" href="https://github.com/yurvon-screamo/japanese-ocr" rel="noopener">
-          <span class="card__glyph" aria-hidden="true">
-            <svg viewBox="0 0 96 96">
-              <rect x="4" y="4" width="88" height="88" fill="none" stroke="#26262B" stroke-width="2" stroke-dasharray="6 6"/>
-              <text class="flip" x="20" y="62" lang="ja" font-family="Noto Serif JP, serif" font-size="44" fill="#F2E9D8">字</text>
-              <rect x="62" y="18" width="16" height="16" fill="none" stroke="#AAFF00" stroke-width="2"/>
-              <line x1="78" y1="26" x2="92" y2="12" stroke="#AAFF00" stroke-width="2"/>
-            </svg>
-          </span>
-          <span>
-            <span class="card__name">japanese-ocr</span>
-            <span class="card__desc" style="display:block;">Pure Rust, WASM compatible Manga OCR port. The engine inside Origa, reading manga on device.</span>
-          </span>
-          <span class="card__tag">Rust · WASM</span>
-          <span class="card__arrow">↗</span>
-        </a>
+                        <a
+                            class="card reveal"
+                            style="--d: 120ms"
+                            href="https://github.com/yurvon-screamo/smos"
+                            rel="noopener"
+                        >
+                            <span class="card__glyph" aria-hidden="true">
+                                <svg viewBox="0 0 96 96">
+                                    <g fill="#F2E9D8">
+                                        <circle cx="24" cy="24" r="5" />
+                                        <circle cx="48" cy="24" r="5" />
+                                        <circle cx="72" cy="24" r="5" />
+                                        <circle cx="24" cy="48" r="5" />
+                                        <circle cx="72" cy="48" r="5" />
+                                        <circle cx="24" cy="72" r="5" />
+                                        <circle cx="48" cy="72" r="5" />
+                                        <circle cx="72" cy="72" r="5" />
+                                    </g>
+                                    <rect
+                                        x="38"
+                                        y="38"
+                                        width="20"
+                                        height="20"
+                                        fill="#AAFF00"
+                                    />
+                                </svg>
+                            </span>
+                            <span>
+                                <span class="card__name">smos</span>
+                                <span class="card__desc" style="display: block"
+                                    >Semantic Memory OS. OpenAI compatible
+                                    memory proxy for AI agents. Native
+                                    Rust.</span
+                                >
+                            </span>
+                            <span class="card__arrow">↗</span>
+                        </a>
 
-        <a class="card reveal" style="--d: 60ms" href="https://github.com/yurvon-screamo/desloper" rel="noopener">
-          <span class="card__glyph" aria-hidden="true">
-            <svg viewBox="0 0 96 96">
-              <g stroke="#F2E9D8" stroke-width="3" stroke-linecap="round">
-                <line x1="14" y1="26" x2="82" y2="26"/>
-                <line x1="14" y1="44" x2="66" y2="44"/>
-                <line x1="14" y1="62" x2="82" y2="62"/>
-                <line x1="14" y1="80" x2="52" y2="80"/>
-              </g>
-              <line class="stroke-flip" x1="10" y1="70" x2="86" y2="18" stroke="#FF1F8F" stroke-width="4" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <span>
-            <span class="card__name">desloper</span>
-            <span class="card__desc" style="display:block;">Find and fix AI sounding writing. English, Russian, Korean, Vietnamese. Local and free.</span>
-          </span>
-          <span class="card__arrow">↗</span>
-        </a>
+                        <a
+                            class="card reveal"
+                            style="--d: 60ms"
+                            href="https://github.com/yurvon-screamo/uwuwu-agent"
+                            rel="noopener"
+                        >
+                            <span class="card__glyph" aria-hidden="true">
+                                <svg viewBox="0 0 96 96">
+                                    <circle
+                                        cx="48"
+                                        cy="20"
+                                        r="8"
+                                        fill="#FF2A1F"
+                                    />
+                                    <circle
+                                        cx="20"
+                                        cy="72"
+                                        r="8"
+                                        fill="none"
+                                        stroke="#F2E9D8"
+                                        stroke-width="2.5"
+                                    />
+                                    <circle
+                                        cx="76"
+                                        cy="72"
+                                        r="8"
+                                        fill="none"
+                                        stroke="#F2E9D8"
+                                        stroke-width="2.5"
+                                    />
+                                    <g
+                                        stroke="#F2E9D8"
+                                        stroke-width="2"
+                                        opacity="0.6"
+                                    >
+                                        <line x1="48" y1="28" x2="24" y2="64" />
+                                        <line x1="48" y1="28" x2="72" y2="64" />
+                                        <line x1="28" y1="72" x2="68" y2="72" />
+                                    </g>
+                                </svg>
+                            </span>
+                            <span>
+                                <span class="card__name">uwuwu-agent</span>
+                                <span class="card__desc" style="display: block"
+                                    >Skills, tools, and memory gateway for
+                                    opencode.</span
+                                >
+                            </span>
+                            <span class="card__arrow">↗</span>
+                        </a>
 
-        <a class="card reveal" style="--d: 120ms" href="https://github.com/yurvon-screamo/smos" rel="noopener">
-          <span class="card__glyph" aria-hidden="true">
-            <svg viewBox="0 0 96 96">
-              <g fill="#F2E9D8">
-                <circle cx="24" cy="24" r="5"/><circle cx="48" cy="24" r="5"/><circle cx="72" cy="24" r="5"/>
-                <circle cx="24" cy="48" r="5"/><circle cx="72" cy="48" r="5"/>
-                <circle cx="24" cy="72" r="5"/><circle cx="48" cy="72" r="5"/><circle cx="72" cy="72" r="5"/>
-              </g>
-              <rect x="38" y="38" width="20" height="20" fill="#AAFF00"/>
-            </svg>
-          </span>
-          <span>
-            <span class="card__name">smos</span>
-            <span class="card__desc" style="display:block;">Semantic Memory OS. OpenAI compatible memory proxy for AI agents. Native Rust.</span>
-          </span>
-          <span class="card__arrow">↗</span>
-        </a>
+                        <a
+                            class="card reveal"
+                            style="--d: 120ms"
+                            href="https://github.com/yurvon-screamo/GreenSeal"
+                            rel="noopener"
+                        >
+                            <span class="card__glyph" aria-hidden="true">
+                                <svg viewBox="0 0 96 96">
+                                    <circle
+                                        cx="48"
+                                        cy="48"
+                                        r="34"
+                                        fill="none"
+                                        stroke="#FFB000"
+                                        stroke-width="3"
+                                        stroke-dasharray="4 6"
+                                    />
+                                    <circle
+                                        cx="48"
+                                        cy="48"
+                                        r="24"
+                                        fill="none"
+                                        stroke="#F2E9D8"
+                                        stroke-width="2.5"
+                                    />
+                                    <path
+                                        d="M38 48 l7 8 l14 -16"
+                                        fill="none"
+                                        stroke="#AAFF00"
+                                        stroke-width="4"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                            </span>
+                            <span>
+                                <span class="card__name">GreenSeal</span>
+                                <span class="card__desc" style="display: block"
+                                    >Minimal .NET publisher. No mediator
+                                    ceremony, AOT ready.</span
+                                >
+                            </span>
+                            <span class="card__arrow">↗</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
 
-        <a class="card reveal" style="--d: 60ms" href="https://github.com/yurvon-screamo/uwuwu-agent" rel="noopener">
-          <span class="card__glyph" aria-hidden="true">
-            <svg viewBox="0 0 96 96">
-              <circle cx="48" cy="20" r="8" fill="#FF2A1F"/>
-              <circle cx="20" cy="72" r="8" fill="none" stroke="#F2E9D8" stroke-width="2.5"/>
-              <circle cx="76" cy="72" r="8" fill="none" stroke="#F2E9D8" stroke-width="2.5"/>
-              <g stroke="#F2E9D8" stroke-width="2" opacity="0.6">
-                <line x1="48" y1="28" x2="24" y2="64"/>
-                <line x1="48" y1="28" x2="72" y2="64"/>
-                <line x1="28" y1="72" x2="68" y2="72"/>
-              </g>
-            </svg>
-          </span>
-          <span>
-            <span class="card__name">uwuwu-agent</span>
-            <span class="card__desc" style="display:block;">Skills, tools, and memory gateway for opencode.</span>
-          </span>
-          <span class="card__arrow">↗</span>
-        </a>
+            <!-- ============ CAREER TIMELINE ============ -->
+            <section id="path">
+                <div class="container">
+                    <div
+                        class="reveal"
+                        style="margin-block-end: clamp(24px, 4vw, 40px)"
+                    >
+                        <span class="mono-label">04 · Path</span>
+                    </div>
+                    <ol class="timeline">
+                        <li class="reveal" style="--d: 0ms">
+                            <p class="role">Tech Lead</p>
+                            <p class="org">AI Infrastructure</p>
+                            <p class="scope">
+                                LLM serving integrations, the Origa Japanese
+                                learning ecosystem, high-load developer tooling.
+                            </p>
+                        </li>
+                        <li class="reveal" style="--d: 80ms">
+                            <p class="role">Team Lead</p>
+                            <p class="org">GAGAR&gt;N</p>
+                            <p class="scope">
+                                ITIM and DCIM enterprise infrastructure
+                                products, from architecture to delivery.
+                            </p>
+                        </li>
+                        <li class="reveal" style="--d: 160ms">
+                            <p class="role">Open Source</p>
+                            <p class="org">AsyncAPI Foundation</p>
+                            <p class="scope">
+                                Contributor on
+                                <a
+                                    href="https://github.com/asyncapi/saunter"
+                                    rel="noopener"
+                                    >Saunter</a
+                                >.
+                            </p>
+                        </li>
+                    </ol>
+                </div>
+            </section>
 
-        <a class="card reveal" style="--d: 120ms" href="https://github.com/yurvon-screamo/GreenSeal" rel="noopener">
-          <span class="card__glyph" aria-hidden="true">
-            <svg viewBox="0 0 96 96">
-              <circle cx="48" cy="48" r="34" fill="none" stroke="#FFB000" stroke-width="3" stroke-dasharray="4 6"/>
-              <circle cx="48" cy="48" r="24" fill="none" stroke="#F2E9D8" stroke-width="2.5"/>
-              <path d="M38 48 l7 8 l14 -16" fill="none" stroke="#AAFF00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <span>
-            <span class="card__name">GreenSeal</span>
-            <span class="card__desc" style="display:block;">Minimal .NET publisher. No mediator ceremony, AOT ready.</span>
-          </span>
-          <span class="card__arrow">↗</span>
-        </a>
-      </div>
-    </div>
-  </section>
+            <!-- ============ CONTACT POSTER ============ -->
+            <section class="contact" id="contact">
+                <div class="container">
+                    <h2 class="reveal">
+                        Let's <span class="accent">talk.</span>
+                    </h2>
+                    <p class="contact__pos reveal">
+                        Tools should outlive their hype cycles. If that is how
+                        your team builds, my inbox is open.
+                    </p>
+                    <div class="contact-rows">
+                        <a
+                            class="contact-row reveal"
+                            style="--d: 0ms"
+                            href="mailto:yurvon@ya.ru"
+                        >
+                            <span class="contact-row__label">Email</span>
+                            <span class="contact-row__value">yurvon@ya.ru</span>
+                            <span class="contact-row__arrow">↗</span>
+                        </a>
+                        <a
+                            class="contact-row reveal"
+                            style="--d: 60ms"
+                            href="https://t.me/yurvon_screamo"
+                            rel="noopener"
+                        >
+                            <span class="contact-row__label">Telegram</span>
+                            <span class="contact-row__value"
+                                >@yurvon_screamo</span
+                            >
+                            <span class="contact-row__arrow">↗</span>
+                        </a>
+                        <a
+                            class="contact-row reveal"
+                            style="--d: 120ms"
+                            href="https://github.com/yurvon-screamo"
+                            rel="noopener"
+                        >
+                            <span class="contact-row__label">GitHub</span>
+                            <span class="contact-row__value"
+                                >github.com/yurvon-screamo</span
+                            >
+                            <span class="contact-row__arrow">↗</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
 
-  <!-- ============ CAREER TIMELINE ============ -->
-  <section id="path">
-    <div class="container">
-      <div class="reveal" style="margin-block-end: clamp(24px, 4vw, 40px);">
-        <span class="mono-label">04 · Path</span>
-      </div>
-      <ol class="timeline">
-        <li class="reveal" style="--d: 0ms">
-          <p class="role">Tech Lead</p>
-          <p class="org">AI Infrastructure</p>
-          <p class="scope">LLM serving integrations, the Origa Japanese learning ecosystem, high-load developer tooling.</p>
-        </li>
-        <li class="reveal" style="--d: 80ms">
-          <p class="role">Team Lead</p>
-          <p class="org">GAGAR&gt;N</p>
-          <p class="scope">ITIM and DCIM enterprise infrastructure products, from architecture to delivery.</p>
-        </li>
-        <li class="reveal" style="--d: 160ms">
-          <p class="role">Open Source</p>
-          <p class="org">AsyncAPI Foundation</p>
-          <p class="scope">Contributor on <a href="https://github.com/asyncapi/saunter" rel="noopener">Saunter</a>.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
+            <!-- ============ COLOPHON ============ -->
+            <footer class="colophon">
+                <div class="container">
+                    <p class="line">
+                        <span>yurvon-screamo · 2026</span>
+                        <span>One file · no trackers · no build step</span>
+                        <span
+                            >Type: Unbounded · Golos · Plex Mono · Rubik Mono
+                            One · Noto Serif JP</span
+                        >
+                        <span
+                            >System:
+                            <a href="../ukiyo-acid/DESIGN.md"
+                                >UKIYO-ACID v3</a
+                            ></span
+                        >
+                    </p>
+                </div>
+            </footer>
+        </main>
 
-  <!-- ============ CONTACT POSTER ============ -->
-  <section class="contact" id="contact">
-    <div class="container">
-      <h2 class="reveal">Let's <span class="accent">talk.</span></h2>
-      <p class="contact__pos reveal">Tools should outlive their hype cycles. If that is how your team builds, my inbox is open.</p>
-      <div class="contact-rows">
-        <a class="contact-row reveal" style="--d: 0ms" href="mailto:yurvon@ya.ru">
-          <span class="contact-row__label">Email</span>
-          <span class="contact-row__value">yurvon@ya.ru</span>
-          <span class="contact-row__arrow">↗</span>
-        </a>
-        <a class="contact-row reveal" style="--d: 60ms" href="https://t.me/yurvon_screamo" rel="noopener">
-          <span class="contact-row__label">Telegram</span>
-          <span class="contact-row__value">@yurvon_screamo</span>
-          <span class="contact-row__arrow">↗</span>
-        </a>
-        <a class="contact-row reveal" style="--d: 120ms" href="https://github.com/yurvon-screamo" rel="noopener">
-          <span class="contact-row__label">GitHub</span>
-          <span class="contact-row__value">github.com/yurvon-screamo</span>
-          <span class="contact-row__arrow">↗</span>
-        </a>
-      </div>
-    </div>
-  </section>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+        <script>
+            (function () {
+                "use strict";
 
-  <!-- ============ COLOPHON ============ -->
-  <footer class="colophon">
-    <div class="container">
-      <p class="line">
-        <span>yurvon-screamo · 2026</span>
-        <span>One file · no trackers · no build step</span>
-        <span>Type: Unbounded · Golos · Plex Mono · Rubik Mono One · Noto Serif JP</span>
-        <span>System: <a href="../ukiyo-acid/DESIGN.md">UKIYO-ACID v3</a></span>
-      </p>
-    </div>
-  </footer>
+                var reduceMotion = window.matchMedia(
+                    "(prefers-reduced-motion: reduce)",
+                ).matches;
 
-</main>
+                /* Reveals: IntersectionObserver, no scroll listeners (spec 2.6) */
+                var revealEls = document.querySelectorAll(".reveal");
+                if ("IntersectionObserver" in window) {
+                    var io = new IntersectionObserver(
+                        function (entries) {
+                            entries.forEach(function (entry) {
+                                if (entry.isIntersecting) {
+                                    entry.target.classList.add("is-in");
+                                    io.unobserve(entry.target);
+                                }
+                            });
+                        },
+                        { threshold: 0.15 },
+                    );
+                    revealEls.forEach(function (el) {
+                        io.observe(el);
+                    });
+                } else {
+                    revealEls.forEach(function (el) {
+                        el.classList.add("is-in");
+                    });
+                }
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script>
-(function () {
-  "use strict";
+                /* Scroll-driven motion: GSAP ScrollTrigger only (spec 2.6), graceful without it */
+                var hoverCapable = window.matchMedia("(hover: hover)").matches;
+                if (
+                    window.gsap &&
+                    window.ScrollTrigger &&
+                    !reduceMotion &&
+                    hoverCapable
+                ) {
+                    gsap.registerPlugin(ScrollTrigger);
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                    var ctx = gsap.context(function () {
+                        document
+                            .querySelectorAll(".hero .layer")
+                            .forEach(function (layer) {
+                                var depth = parseFloat(
+                                    layer.getAttribute("data-depth") || "0.2",
+                                );
+                                gsap.fromTo(
+                                    layer,
+                                    { yPercent: -depth * 8 },
+                                    {
+                                        yPercent: depth * 8,
+                                        ease: "none",
+                                        scrollTrigger: {
+                                            trigger: ".hero",
+                                            start: "top top",
+                                            end: "bottom top",
+                                            scrub: true,
+                                        },
+                                    },
+                                );
+                            });
 
-  /* Reveals: IntersectionObserver, no scroll listeners (spec 2.6) */
-  var revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("is-in"); });
-  }
+                        gsap.to("#threadFill", {
+                            scaleY: 1,
+                            ease: "none",
+                            scrollTrigger: {
+                                trigger: document.body,
+                                start: "top top",
+                                end: "bottom bottom",
+                                scrub: true,
+                            },
+                        });
+                    });
 
-  /* Scroll-driven motion: GSAP ScrollTrigger only (spec 2.6), graceful without it */
-  var hoverCapable = window.matchMedia("(hover: hover)").matches;
-  if (window.gsap && window.ScrollTrigger && !reduceMotion && hoverCapable) {
-    gsap.registerPlugin(ScrollTrigger);
-
-    var ctx = gsap.context(function () {
-      document.querySelectorAll(".hero .layer").forEach(function (layer) {
-        var depth = parseFloat(layer.getAttribute("data-depth") || "0.2");
-        gsap.fromTo(layer,
-          { yPercent: -depth * 8 },
-          {
-            yPercent: depth * 8,
-            ease: "none",
-            scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
-          });
-      });
-
-      gsap.to("#threadFill", {
-        scaleY: 1,
-        ease: "none",
-        scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: true }
-      });
-    });
-
-    window.addEventListener("pagehide", function () { ctx.revert(); }, { once: true });
-  }
-})();
-</script>
-
-</body>
+                    window.addEventListener(
+                        "pagehide",
+                        function () {
+                            ctx.revert();
+                        },
+                        { once: true },
+                    );
+                }
+            })();
+        </script>
+    </body>
 </html>

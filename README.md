@@ -1,39 +1,39 @@
-# 👋 Hey, I'm yurvon-screamo
+<p align="center">
+  <img src="media/header.jpg" width="100%" alt="uwuwu" />
+</p>
 
-**Tech Lead** building AI tooling in Rust and enterprise systems in .NET.  
-Based in Russia. Open-source contributor and product builder.
+<h1 align="center">yurvon-screamo</h1>
+
+<p align="center">
+  AI Tech Lead · Rust · .NET
+</p>
+
+<p align="center">
+  <a href="https://origa.uwuwu.net"><strong>origa.uwuwu.net</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://t.me/yurvon_screamo">Telegram</a>
+  &nbsp;·&nbsp;
+  <a href="mailto:yurvon@ya.ru">Email</a>
+</p>
 
 ---
 
-## 🌸 [Origa](https://origa.uwuwu.net)
+<h2 align="center"><a href="https://github.com/yurvon-screamo/origa">Origa</a></h2>
 
-> **Learn Japanese from what you read, watch, and listen to.**
-> Built-in dictionaries, kanji trainer, grammar reference, and **200K+ native phrases with voice acting**. Powered by FSRS spaced repetition.
->
-> `Rust` `Leptos` `Tauri` `WASM`
-> 🌐 **[origa.uwuwu.net](https://origa.uwuwu.net)**
-
-## 💼 Experience
-
-### 🛠️ Tech Stack & Tools
-
-<p align="left">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=rust,dotnet,py,ts,wasm" />
+<p align="center">
+  <a href="https://origa.uwuwu.net">
+    <img src="https://repository-images.githubusercontent.com/1068530013/8245d866-82c9-4dc6-a2f5-be82faf78166" width="85%" alt="Origa" />
   </a>
 </p>
 
-- **Tech Lead** — Architecting AI infrastructure, LLM serving integrations, Japanese-learning ecosystem, and high-load developer tooling.
-- **Team Lead at GAGAR>N** — Led development of ITIM / DCIM enterprise infrastructure products.
-- **Open Source Contributor** — Past contributor to the **AsyncAPI Foundation** ([Saunter](https://github.com/asyncapi/saunter)).
-
-## 📫 Connect With Me
-
-<p align="left">
-  <a href="mailto:yurvon@ya.ru">
-    <img src="https://img.shields.io/badge/Email-yurvon%40ya.ru-2EA44F?style=flat-square&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-  <a href="https://t.me/yurvon_screamo">
-    <img src="https://img.shields.io/badge/Telegram-%40yurvon__screamo-0088cc?style=flat-square&logo=telegram&logoColor=white" alt="Telegram" />
-  </a>
+<p align="center">
+  Learn Japanese from what you read, watch and listen to.<br />
+  On-device OCR, speech recognition, FSRS, 200K+ native phrases.<br />
+  Offline-first. Private. Built with Rust + Leptos + Tauri.
 </p>
+
+### Other work
+
+- **[desloper](https://github.com/yurvon-screamo/desloper)** · Detect and fix AI-sounding writing (EN / RU / KO / VI)
+- **[uwuwu-agent](https://github.com/yurvon-screamo/uwuwu-agent)** · Skills, tools and memory gateway for opencode
+- **[smos](https://github.com/yurvon-screamo/smos)** · Semantic Memory OS — persistent memory proxy for AI agents
