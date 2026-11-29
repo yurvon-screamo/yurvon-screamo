@@ -1,7 +1,15 @@
 <h1 align="center">yurvon-screamo</h1>
 
 <p align="center">
-  <img src="media/header.jpg" width="100%" alt="uwuwu" />
+  <img src="media/0.png" width="18%" alt="" />
+  &nbsp;
+  <img src="media/1.png" width="18%" alt="" />
+  &nbsp;
+  <img src="media/2.png" width="18%" alt="" />
+  &nbsp;
+  <img src="media/3.png" width="18%" alt="" />
+  &nbsp;
+  <img src="media/4.png" width="18%" alt="" />
 </p>
 
 <p align="center">
