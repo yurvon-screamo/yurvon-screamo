@@ -1,15 +1,15 @@
 <h1 align="center">yurvon-screamo</h1>
 
 <p align="center">
-  <img src="media/0.png" width="18%" alt="" />
+  <img src="media/0.jpg" width="18%" alt="" />
   &nbsp;
-  <img src="media/1.png" width="18%" alt="" />
+  <img src="media/1.jpg" width="18%" alt="" />
   &nbsp;
-  <img src="media/2.png" width="18%" alt="" />
+  <img src="media/2.jpg" width="18%" alt="" />
   &nbsp;
-  <img src="media/3.png" width="18%" alt="" />
+  <img src="media/3.jpg" width="18%" alt="" />
   &nbsp;
-  <img src="media/4.png" width="18%" alt="" />
+  <img src="media/4.jpg" width="18%" alt="" />
 </p>
 
 <p align="center">
